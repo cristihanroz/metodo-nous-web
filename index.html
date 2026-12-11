@@ -16,12 +16,9 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="preload" as="image" href="assets/cristihan-gym.webp">
-    <link rel="stylesheet" href="styles.css?v=20261021">
+    <link rel="stylesheet" href="styles.css?v=20261211">
     <script>document.documentElement.classList.remove('no-js');</script>
 
-    <!-- CSS y JS de Calendly para el widget nativo -->
-    <link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet">
-    <script src="https://assets.calendly.com/assets/external/widget.js" type="text/javascript" async></script>
 </head>
 <body>
 
@@ -56,7 +53,7 @@
             <p class="sub-cta reveal">Agenda una llamada de auditoría y ve cómo lo puedo aplicar en ti</p>
             <p class="sub-cta-note reveal">Veremos tu caso y sabrás cómo avanzar</p>
 
-            <!-- Botón de anclaje que baja directo al Calendly -->
+            <!-- Botón de anclaje que baja directo al calendario -->
             <a href="#agenda-section" class="btn-cta reveal">
                 AGENDAR - Aplica para una auditoría
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
@@ -300,7 +297,7 @@
             </div>
         </section>
 
-        <!-- 6. ZONA DE AGENDA DIRECTA (CALENDLY INLINE WIDGET) -->
+        <!-- 6. ZONA DE AGENDA DIRECTA (CALENDARIO DE GOHIGHLEVEL) -->
         <section id="agenda-section" class="section booking-zone">
             <div class="container">
                 <div class="section-head center">
@@ -315,36 +312,11 @@
                 </div>
 
                 <div class="booking-card reveal">
-                    <!-- Widget de Calendly Incrustado -->
-                    <div id="calendly-inline-widget" style="min-width:320px;height:700px;"></div>
+                    <!-- Calendario de GoHighLevel incrustado -->
+                    <iframe src="https://api.leadconnectorhq.com/widget/booking/G9PiEOdgOx8BSUAJVZ4c" allow="payment" style="width: 100%;border:none;overflow: hidden;" scrolling="no" id="RsbnOW7Z75ZLtbJNujTT_1797010828921" class="ghl-booking" title="Agenda tu llamada de auditoría"></iframe>
                 </div>
             </div>
-
-            <script type="text/javascript">
-                // Cambia por tu enlace real de Calendly (ej: https://calendly.com/tu-usuario/auditoria)
-                var CALENDLY_URL = 'https://calendly.com/cristihanroz/metodo-nous-cristihan-clon';
-
-                window.addEventListener('load', function () {
-                    if (!window.Calendly) return;
-                    // Colores del widget a juego con la web (requiere plan de pago de Calendly)
-                    var sep = CALENDLY_URL.indexOf('?') === -1 ? '?' : '&';
-                    Calendly.initInlineWidget({
-                        url: CALENDLY_URL + sep + 'hide_gdpr_banner=1&background_color=141416&text_color=f4f1ea&primary_color=c9a45c',
-                        parentElement: document.getElementById('calendly-inline-widget'),
-                        prefill: {},
-                        utm: {}
-                    });
-                });
-
-                // Al agendar: Calendly redirige a gracias.html con los datos de la cita
-                // (configurado en Calendly). Si en 2,5 s no lo ha hecho, redirigimos sin datos.
-                window.addEventListener('message', function (e) {
-                    if (e.origin !== 'https://calendly.com') return;
-                    if (e.data && e.data.event === 'calendly.event_scheduled') {
-                        setTimeout(function () { window.location.href = 'gracias.html'; }, 2500);
-                    }
-                });
-            </script>
+            <script src="https://link.msgsndr.com/js/form_embed.js" type="text/javascript"></script>
         </section>
     </main>
 
@@ -360,7 +332,7 @@
         <a href="#agenda-section" class="btn-cta">Agendar auditoría</a>
     </div>
 
-    <script src="main.js?v=20261021" defer></script>
+    <script src="main.js?v=20261211" defer></script>
     <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
 </body>
 </html>
