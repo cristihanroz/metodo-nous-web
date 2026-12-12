@@ -124,7 +124,7 @@
             var q = new URLSearchParams(window.location.search);
             function get() {
                 for (var i = 0; i < arguments.length; i++) {
-                    var v = (q.get(arguments[i]) || '').trim();
+                    var v = (q.get(arguments[i]) || '').replace(/[\u200B-\u200D\uFEFF]/g, '').trim();
                     if (v && !/\{\{.*\}\}/.test(v)) return v.slice(0, 120);
                 }
                 return '';
