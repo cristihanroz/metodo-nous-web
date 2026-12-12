@@ -97,6 +97,25 @@
     img.addEventListener('error', hide);
   });
 
+  // Botones que bajan a la agenda: si algo de arriba cambia de alto mientras se desplaza
+  // (imágenes que terminan de cargar), se corrige al final para quedar justo en el calendario.
+  document.querySelectorAll('a[href="#agenda-section"]').forEach(function (link) {
+    link.addEventListener('click', function (e) {
+      var target = document.getElementById('agenda-section');
+      if (!target) return;
+      e.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (history.replaceState) history.replaceState(null, '', '#agenda-section');
+      var checks = 0;
+      var timer = setInterval(function () {
+        checks++;
+        var off = target.getBoundingClientRect().top - parseFloat(getComputedStyle(target).scrollMarginTop || 0);
+        if (Math.abs(off) > 4 && checks > 3) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        if (checks >= 8) clearInterval(timer);
+      }, 250);
+    });
+  });
+
   // CTA fijo en móvil: visible tras el hero y oculto al llegar a la agenda
   var sticky = document.querySelector('.sticky-cta');
   var hero = document.querySelector('.hero');
