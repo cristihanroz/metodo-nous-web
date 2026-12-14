@@ -68,6 +68,7 @@
     var next = $('.view[data-view="' + name + '"]', panel);
     var cur = currentView();
     $$('.menu-item[data-view]').forEach(function (b) { b.classList.toggle('is-current', b.getAttribute('data-view') === name); });
+    $$('.side-link').forEach(function (b) { b.classList.toggle('is-current', b.getAttribute('data-view-go') === name); });
     if (!next || next === cur) return;
     var swap = function () {
       cur.hidden = true;

@@ -14,7 +14,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/calculadora/calc.css?v=20261214">
+    <link rel="stylesheet" href="/calculadora/calc.css?v=20261215">
     <script>document.documentElement.classList.remove('no-js');</script>
 </head>
 <body class="is-loading">
@@ -33,6 +33,11 @@
     </div>
 
     <header class="topbar">
+        <button class="side-link btn-roll" type="button" data-view-go="guia">
+            <span class="side-icon" aria-hidden="true">?</span>
+            <span class="roll"><span>Cómo usar</span><span aria-hidden="true">Cómo usar</span></span>
+        </button>
+
         <a class="logo" href="/" aria-label="NOUS - ir a la página principal">
             <span class="logo-icon"></span>
             <span class="logo-letters" aria-hidden="true">
@@ -176,6 +181,17 @@
                     <span class="eyebrow">Guía rápida</span>
                     <h2>Cómo usar la calculadora</h2>
                 </div>
+                <div class="cell span-12 concepts-teaser">
+                    <div>
+                        <span class="eyebrow">Antes de empezar · Conceptos</span>
+                        <h3>Dos términos que vas a usar en cada serie</h3>
+                        <ul class="teaser-list">
+                            <li><b>1RM:</b> el máximo peso que puedes levantar una sola vez con buena técnica.</li>
+                            <li><b>RIR:</b> las repeticiones que te quedan en reserva antes de llegar al fallo.</li>
+                        </ul>
+                    </div>
+                    <button type="button" class="btn btn-roll btn-ghost" data-view-go="conceptos"><span class="roll"><span>Ver conceptos</span><span aria-hidden="true">Ver conceptos</span></span></button>
+                </div>
                 <div class="cell span-6 step-card"><em>01</em><h3>Pon tu 1RM estimado</h3><p>Es el máximo peso que puedes levantar una sola vez en el ejercicio, con buena técnica. Si no lo sabes, usa una estimación conservadora.</p></div>
                 <div class="cell span-6 step-card"><em>02</em><h3>Elige reps y RIR</h3><p>Las repeticiones que quieres hacer y cuántas te quieres guardar antes del fallo. La calculadora te da el peso exacto para esa serie.</p></div>
                 <div class="cell span-6 step-card"><em>03</em><h3>Entrena y anota lo real</h3><p>Después de la serie, escribe el peso que usaste, las reps que hiciste y cuántas te quedaban en reserva de verdad.</p></div>
@@ -212,8 +228,8 @@
 
     <noscript><p class="noscript">Para usar la calculadora necesitas activar JavaScript.</p></noscript>
 
-    <script src="/calculadora/bg.js?v=20261214"></script>
-    <script src="/calculadora/lib/calc.js?v=20261214"></script>
-    <script src="/calculadora/app.js?v=20261214" defer></script>
+    <script src="/calculadora/bg.js?v=20261215"></script>
+    <script src="/calculadora/lib/calc.js?v=20261215"></script>
+    <script src="/calculadora/app.js?v=20261215" defer></script>
 </body>
 </html>
