@@ -31,3 +31,7 @@ Se publica en `nousmetodo.com/calculadora/` (mismo repo y sitio de Netlify que l
 ## Archivos
 `index.html`, `calc.css`, `app.js` (interfaz), `bg.js` (fondo), `lib/calc.js` (+ test).
 `/_redirects` bloquea la publicación de este archivo y del test.
+
+## Regla de embudo (decidida por Cristihan)
+- Los recursos (test, calculadora y los que vengan) llevan a la landing / a agendar.
+- La landing (`/index.html`) y la página de gracias NO enlazan a ningún recurso: la landing solo lleva a agendar, para que nadie se distraiga.

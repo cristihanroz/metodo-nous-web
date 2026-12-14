@@ -142,3 +142,7 @@ Botón por nivel: A → "Agenda tu llamada de diagnóstico gratis" (Calendly) ·
 - Tests: `node --test test/lib/scoring.test.js`.
 - `/_redirects` bloquea la publicación de este archivo y de los tests.
 - Decisión: el perfil TCA no recibe el botón de llamada de venta; solo un contacto opcional por WhatsApp.
+
+## Regla de embudo (decidida por Cristihan)
+- Los recursos (test, calculadora y los que vengan) llevan a la landing / a agendar.
+- La landing (`/index.html`) y la página de gracias NO enlazan a ningún recurso: la landing solo lleva a agendar, para que nadie se distraiga.
