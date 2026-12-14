@@ -496,28 +496,40 @@ p { margin: 0; }
   .concepts-teaser .btn { width: 100%; }
 }
 
-/* Teléfono: "Cómo usar" y "Menú" quedan solo como íconos (?) y (=) para dejar espacio al logo */
+/* Teléfono: con el logo cerrado (solo el carnero) los botones muestran su texto.
+   Cuando el logo se abre (carnero + NOUS), se contraen a sus íconos (?) y (=) para no chocar. */
 @media (max-width: 640px) {
   .side-link, .menu-trigger {
-    justify-content: center;
-    gap: 0;
-    width: 46px;
     min-height: 46px;
     height: 46px;
-    padding: 0;
-  }
-  /* El texto se oculta a la vista pero los lectores de pantalla lo siguen leyendo */
-  .side-link .roll, .menu-trigger .roll {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip: rect(0 0 0 0);
-    clip-path: inset(50%);
+    gap: 8px;
     white-space: nowrap;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    transition: padding 0.6s var(--ease-open), gap 0.6s var(--ease-open), border-color 0.3s,
+      opacity 0.6s var(--ease) 0.6s, transform 0.6s var(--ease) 0.6s;
   }
-  .side-icon { width: 28px; height: 28px; border: 0; font-size: 18px; }
+  .side-link { padding: 0 14px 0 9px; }
+  .menu-trigger { padding: 0 14px 0 16px; }
+  .side-icon { width: 28px; height: 28px; font-size: 16px; }
   .menu-icon { width: 18px; }
+  .side-link .roll, .menu-trigger .roll {
+    max-width: 110px;
+    opacity: 1;
+    transition: max-width 0.6s var(--ease-open), opacity 0.3s var(--ease);
+  }
+
+  /* Logo abierto → solo íconos (el texto sigue disponible para lectores de pantalla) */
+  .topbar:has(.logo:hover) .side-link, .topbar:has(.logo:focus-visible) .side-link { gap: 0; padding: 0 8px; }
+  .topbar:has(.logo:hover) .menu-trigger, .topbar:has(.logo:focus-visible) .menu-trigger { gap: 0; padding: 0 13px; }
+  .topbar:has(.logo:hover) .roll, .topbar:has(.logo:focus-visible) .roll { max-width: 0; opacity: 0; }
+}
+
+/* Teléfonos muy angostos: no hay espacio para el texto, quedan siempre como íconos */
+@media (max-width: 360px) {
+  .side-link, .topbar:has(.logo:hover) .side-link { gap: 0; padding: 0 8px; }
+  .menu-trigger, .topbar:has(.logo:hover) .menu-trigger { gap: 0; padding: 0 13px; }
+  .side-link .roll, .menu-trigger .roll { max-width: 0; opacity: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
