@@ -1,3 +1,5 @@
 # Archivos internos del proyecto del test: no se publican
 /test/CLAUDE.md              /404.html  404!
 /test/lib/scoring.test.js    /404.html  404!
+/calculadora/CLAUDE.md         /404.html  404!
+/calculadora/lib/calc.test.js  /404.html  404!

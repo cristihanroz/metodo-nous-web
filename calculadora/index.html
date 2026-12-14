@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="es" class="no-js">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Calculadora de peso para entrenar con intensidad - Método Nous</title>
+    <meta name="description" content="Calcula con qué peso entrenar según tus repeticiones y RIR, y ajusta tu siguiente sesión con lo que realmente hiciste.">
+    <meta name="theme-color" content="#0a0a0b">
+    <link rel="icon" type="image/png" href="/assets/favicon.png">
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+    <meta property="og:title" content="Calculadora de peso - Método Nous">
+    <meta property="og:description" content="El peso exacto para tus series según repeticiones y RIR.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/calculadora/calc.css?v=20261214">
+    <script>document.documentElement.classList.remove('no-js');</script>
+</head>
+<body class="is-loading">
+
+    <!-- Fondo: marea granulada con NOUS (lo primero que aparece) -->
+    <div class="bg-fallback" aria-hidden="true"><span>NOUS</span></div>
+    <canvas id="bg" aria-hidden="true"></canvas>
+
+    <!-- Cursor personalizado (solo con mouse) -->
+    <div class="cursor" aria-hidden="true"><span class="cursor-ring"><span class="cursor-label"></span></span><span class="cursor-dot"></span></div>
+
+    <!-- Carga -->
+    <div class="loader" role="status" aria-live="polite">
+        <span class="loader-count"><span id="loader-num">0</span>%</span>
+        <span class="loader-label">Cargando calculadora</span>
+    </div>
+
+    <header class="topbar">
+        <a class="logo" href="/" aria-label="NOUS - ir a la página principal">
+            <span class="logo-icon"></span>
+            <span class="logo-letters" aria-hidden="true">
+                <span class="logo-l l-n"></span><span class="logo-l l-o"></span><span class="logo-l l-u"></span><span class="logo-l l-s"></span>
+            </span>
+        </a>
+
+        <div class="menu" id="menu">
+            <button class="menu-trigger btn-roll" type="button" aria-expanded="false" aria-controls="menu-panel">
+                <span class="roll"><span>Menú</span><span aria-hidden="true">Menú</span></span>
+                <span class="menu-icon" aria-hidden="true"><i></i><i></i></span>
+            </button>
+            <nav class="menu-panel" id="menu-panel" aria-label="Menú de la calculadora">
+                <ul>
+                    <li><button type="button" class="menu-item" data-view="calc"><em>01</em><span class="roll"><span>Calculadora</span><span aria-hidden="true">Calculadora</span></span></button></li>
+                    <li><button type="button" class="menu-item" data-view="guia"><em>02</em><span class="roll"><span>Cómo usar</span><span aria-hidden="true">Cómo usar</span></span></button></li>
+                    <li><button type="button" class="menu-item" data-action="example"><em>03</em><span class="roll"><span>Ejemplo de uso</span><span aria-hidden="true">Ejemplo de uso</span></span></button></li>
+                    <li><button type="button" class="menu-item" data-view="conceptos"><em>04</em><span class="roll"><span>Conceptos</span><span aria-hidden="true">Conceptos</span></span></button></li>
+                    <li><button type="button" class="menu-item" data-action="reset"><em>05</em><span class="roll"><span>Empezar de cero</span><span aria-hidden="true">Empezar de cero</span></span></button></li>
+                    <li><a class="menu-item" href="/#agenda-section"><em>06</em><span class="roll"><span>Agenda tu auditoría</span><span aria-hidden="true">Agenda tu auditoría</span></span></a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="stage">
+        <section class="panel" id="panel" aria-labelledby="panel-title">
+
+            <!-- ===== Vista: Calculadora ===== -->
+            <div class="view grid" data-view="calc">
+                <div class="cell span-8 cell-title">
+                    <span class="eyebrow">Herramienta gratuita · Método Nous</span>
+                    <h1 id="panel-title">Calculadora de peso <span>para entrenar con intensidad</span></h1>
+                </div>
+                <div class="cell span-4 cell-tools">
+                    <div class="units" role="group" aria-label="Unidad de peso">
+                        <button type="button" class="unit is-on" data-unit="kg" aria-pressed="true">kg</button>
+                        <button type="button" class="unit" data-unit="lb" aria-pressed="false">lb</button>
+                    </div>
+                    <button type="button" class="btn btn-roll btn-ghost" data-action="example">
+                        <span class="roll"><span>Cargar ejemplo</span><span aria-hidden="true">Cargar ejemplo</span></span>
+                    </button>
+                </div>
+
+                <div class="cell span-12 cell-label"><em>01</em> Tu plan <small>Lo que quieres hacer en la serie</small></div>
+
+                <label class="cell span-3 field">
+                    <span class="field-label">Ejercicio</span>
+                    <input type="text" id="exercise" list="exercises" maxlength="40" placeholder="Ej.: Press banca" autocomplete="off">
+                    <datalist id="exercises">
+                        <option value="Press banca"><option value="Sentadilla"><option value="Peso muerto"><option value="Press militar">
+                        <option value="Remo con barra"><option value="Dominadas lastradas"><option value="Hip thrust"><option value="Prensa">
+                    </datalist>
+                </label>
+                <div class="cell span-3 field">
+                    <label class="field-label" for="oneRM">1RM estimado</label>
+                    <div class="stepper">
+                        <button type="button" class="step" data-step="-2.5" data-for="oneRM" aria-label="Restar">−</button>
+                        <input type="number" id="oneRM" inputmode="decimal" step="0.5" min="1" max="600" placeholder="140">
+                        <span class="unit-label">kg</span>
+                        <button type="button" class="step" data-step="2.5" data-for="oneRM" aria-label="Sumar">+</button>
+                    </div>
+                </div>
+                <div class="cell span-3 field">
+                    <label class="field-label" for="reps">Reps objetivo</label>
+                    <div class="stepper">
+                        <button type="button" class="step" data-step="-1" data-for="reps" aria-label="Restar">−</button>
+                        <input type="number" id="reps" inputmode="numeric" step="1" min="1" max="30" placeholder="8">
+                        <button type="button" class="step" data-step="1" data-for="reps" aria-label="Sumar">+</button>
+                    </div>
+                </div>
+                <div class="cell span-3 field">
+                    <span class="field-label" id="rir-label">RIR objetivo</span>
+                    <div class="segment" role="radiogroup" aria-labelledby="rir-label" data-name="rir"></div>
+                </div>
+
+                <div class="cell span-4 out">
+                    <span class="out-label">Reps al fallo estimadas</span>
+                    <strong class="out-value" id="o-plan-rtf">—</strong>
+                    <span class="out-note">reps objetivo + RIR</span>
+                </div>
+                <div class="cell span-8 out out-main">
+                    <span class="out-label">Peso recomendado</span>
+                    <strong class="out-value"><span id="o-plan-weight">—</span> <small class="unit-label">kg</small></strong>
+                    <span class="out-note" id="o-plan-note">Completa tu 1RM, reps y RIR.</span>
+                </div>
+
+                <div class="cell span-12 cell-label"><em>02</em> Lo que hiciste <small>Anota el resultado real de tu entrenamiento</small></div>
+
+                <div class="cell span-4 field">
+                    <label class="field-label" for="aWeight">Peso usado</label>
+                    <div class="stepper">
+                        <button type="button" class="step" data-step="-2.5" data-for="aWeight" aria-label="Restar">−</button>
+                        <input type="number" id="aWeight" inputmode="decimal" step="0.5" min="1" max="600" placeholder="110">
+                        <span class="unit-label">kg</span>
+                        <button type="button" class="step" data-step="2.5" data-for="aWeight" aria-label="Sumar">+</button>
+                    </div>
+                </div>
+                <div class="cell span-4 field">
+                    <label class="field-label" for="aReps">Reps hechas</label>
+                    <div class="stepper">
+                        <button type="button" class="step" data-step="-1" data-for="aReps" aria-label="Restar">−</button>
+                        <input type="number" id="aReps" inputmode="numeric" step="1" min="1" max="30" placeholder="8">
+                        <button type="button" class="step" data-step="1" data-for="aReps" aria-label="Sumar">+</button>
+                    </div>
+                </div>
+                <div class="cell span-4 field">
+                    <span class="field-label" id="arir-label">RIR real</span>
+                    <div class="segment" role="radiogroup" aria-labelledby="arir-label" data-name="aRir"></div>
+                </div>
+
+                <div class="cell span-3 out">
+                    <span class="out-label">Reps reales al fallo</span>
+                    <strong class="out-value" id="o-act-rtf">—</strong>
+                </div>
+                <div class="cell span-3 out">
+                    <span class="out-label">1RM estimado real</span>
+                    <strong class="out-value"><span id="o-act-1rm">—</span> <small class="unit-label">kg</small></strong>
+                </div>
+                <div class="cell span-3 out">
+                    <span class="out-label">Diferencia vs objetivo</span>
+                    <strong class="out-value" id="o-diff">—</strong>
+                    <span class="out-note">reps al fallo</span>
+                </div>
+                <div class="cell span-3 out out-adjust" id="adjust" data-adjust="">
+                    <span class="out-label">Ajuste sugerido</span>
+                    <strong class="out-value" id="o-adjust">—</strong>
+                </div>
+
+                <div class="cell span-12 cell-next">
+                    <p id="o-next">Completa los dos bloques y te digo con qué peso hacer tu próxima serie.</p>
+                    <a class="btn btn-roll btn-gold" href="/#agenda-section">
+                        <span class="roll"><span>Quiero un plan 1:1</span><span aria-hidden="true">Quiero un plan 1:1</span></span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- ===== Vista: Cómo usar ===== -->
+            <div class="view grid" data-view="guia" hidden>
+                <div class="cell span-12 cell-title">
+                    <span class="eyebrow">Guía rápida</span>
+                    <h2>Cómo usar la calculadora</h2>
+                </div>
+                <div class="cell span-6 step-card"><em>01</em><h3>Pon tu 1RM estimado</h3><p>Es el máximo peso que puedes levantar una sola vez en el ejercicio, con buena técnica. Si no lo sabes, usa una estimación conservadora.</p></div>
+                <div class="cell span-6 step-card"><em>02</em><h3>Elige reps y RIR</h3><p>Las repeticiones que quieres hacer y cuántas te quieres guardar antes del fallo. La calculadora te da el peso exacto para esa serie.</p></div>
+                <div class="cell span-6 step-card"><em>03</em><h3>Entrena y anota lo real</h3><p>Después de la serie, escribe el peso que usaste, las reps que hiciste y cuántas te quedaban en reserva de verdad.</p></div>
+                <div class="cell span-6 step-card"><em>04</em><h3>Ajusta la próxima sesión</h3><p>Si te sobraron más de 1 rep, sube el peso. Si te faltaron más de 1, bájalo. Si estás cerca, mantenlo. También te sugiero el peso exacto.</p></div>
+                <div class="cell span-12 cell-next">
+                    <p>Los recuadros de resultados se calculan solos: no tienes que modificarlos.</p>
+                    <button type="button" class="btn btn-roll btn-gold" data-view-go="calc"><span class="roll"><span>Ir a la calculadora</span><span aria-hidden="true">Ir a la calculadora</span></span></button>
+                </div>
+            </div>
+
+            <!-- ===== Vista: Conceptos ===== -->
+            <div class="view grid" data-view="conceptos" hidden>
+                <div class="cell span-12 cell-title">
+                    <span class="eyebrow">Conceptos</span>
+                    <h2>Lo que necesitas saber</h2>
+                </div>
+                <div class="cell span-6 step-card"><em>RIR</em><h3>Repeticiones en reserva</h3><p>Cuántas repeticiones más podrías hacer antes de llegar al fallo.</p></div>
+                <div class="cell span-6 step-card"><em>1RM</em><h3>Repetición máxima</h3><p>El máximo peso que puedes levantar una sola vez en un ejercicio con buena técnica.</p></div>
+                <div class="cell span-6 step-card"><em>±</em><h3>Diferencia vs objetivo</h3><p>La comparación entre lo que debías poder hacer y lo que realmente pudiste hacer con ese peso.</p></div>
+                <div class="cell span-6 step-card"><em>3→1</em><h3>¿Con qué RIR entrenar?</h3><p>De RIR 3 a RIR 1: lo bastante cerca del fallo para progresar, sin acumular fatiga de más.</p></div>
+                <div class="cell span-12 step-card formula">
+                    <em>Fórmula</em>
+                    <h3>Repeticiones objetivo + RIR = repeticiones máximas que podrías hacer con ese peso</h3>
+                    <ul>
+                        <li>8 reps con 2 RIR → un peso con el que podrías hacer 10 reps como máximo</li>
+                        <li>10 reps con 3 RIR → un peso con el que podrías hacer 13 reps como máximo</li>
+                        <li>6 reps con 1 RIR → un peso con el que podrías hacer 7 reps como máximo</li>
+                    </ul>
+                    <p class="muted">El peso se calcula con la fórmula de Epley: 1RM ÷ (1 + reps al fallo ÷ 30). Es menos precisa por encima de 15 repeticiones al fallo.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <noscript><p class="noscript">Para usar la calculadora necesitas activar JavaScript.</p></noscript>
+
+    <script src="/calculadora/bg.js?v=20261214"></script>
+    <script src="/calculadora/lib/calc.js?v=20261214"></script>
+    <script src="/calculadora/app.js?v=20261214" defer></script>
+</body>
+</html>
