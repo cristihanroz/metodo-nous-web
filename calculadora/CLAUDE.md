@@ -17,7 +17,7 @@ Se publica en `nousmetodo.com/calculadora/` (mismo repo y sitio de Netlify que l
 - Rangos válidos: peso/1RM 1–600, reps 1–30, RIR 0–5. Aviso si reps al fallo > 15 (Epley pierde precisión).
 
 ## Diseño (pautas de Cristihan)
-- Fondo (`bg.js`): WebGL, ondas tipo marea con degradado granulado y la palabra NOUS (inspirado en midu.design).
+- Fondo (`/assets/nous/bg.js`): WebGL, ondas tipo marea con degradado granulado y la palabra NOUS (inspirado en midu.design).
   Es lo primero que aparece mientras carga; respaldo CSS si no hay WebGL.
 - Carga: contador 0–100 % y luego el panel (la grilla) se abre con la misma animación que el menú
   (clip-path de arriba hacia abajo, inspirado en stokt.com).
@@ -29,7 +29,8 @@ Se publica en `nousmetodo.com/calculadora/` (mismo repo y sitio de Netlify que l
 - Respeta `prefers-reduced-motion`. Los datos del usuario se guardan solo en su navegador (localStorage).
 
 ## Archivos
-`index.html`, `calc.css`, `app.js` (interfaz), `bg.js` (fondo), `lib/calc.js` (+ test).
+`index.html`, `calc.css` (estilos propios), `app.js` (interfaz), `lib/calc.js` (+ test).
+Lo compartido con los demás recursos está en `/assets/nous/`: `ui.css` (fondo, carga, logo, menú, cursor, botones, panel y grilla), `ui.js` (carga → apertura, menú, cursor, transiciones; expone `window.NousUI`) y `bg.js` (fondo WebGL). Los recursos nuevos deben usar esa base.
 `/_redirects` bloquea la publicación de este archivo y del test.
 
 ## Regla de embudo (decidida por Cristihan)

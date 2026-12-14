@@ -5,8 +5,8 @@
 window.NOUS_TEST_CONFIG = {
   // Número de WhatsApp con código de país, solo dígitos (ej.: '593991234567').
   whatsappNumber: '',
-  // Enlace de Calendly para los leads nivel A (por ahora, el mismo de la landing).
-  calendlyUrl: 'https://calendly.com/d/d2bg-q99-ssw/metodo-nous-page-team',
+  // A dónde van los leads nivel A para agendar: el calendario de GoHighLevel de la landing.
+  agendaUrl: '/#agenda-section',
   // Tienda de suplementos para los leads nivel C (si está vacío no se muestra el enlace).
   storeUrl: '',
   // Política de privacidad (datos de salud).

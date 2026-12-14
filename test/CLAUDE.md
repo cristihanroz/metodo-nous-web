@@ -138,7 +138,9 @@ Botón por nivel: A → "Agenda tu llamada de diagnóstico gratis" (Calendly) ·
 
 ## Ubicación en este repo (decidido con Cristihan)
 - Vive en la carpeta `/test` del repo de la landing y se publica en `nousmetodo.com/test/` (mismo sitio de Netlify). Backend: Netlify Functions.
-- `/test/index.html`, `/test/app.js`, `/test/test.css` (usa los tokens de `/styles.css`), `/test/config.js` (placeholders), `/test/lib/scoring.js`, `/test/privacidad.html` (borrador).
+- `/test/index.html`, `/test/app.js`, `/test/test.css`, `/test/config.js` (placeholders), `/test/lib/scoring.js`, `/test/privacidad.html` (borrador).
+- Diseño: usa el sistema compartido de los recursos en `/assets/nous/` (`ui.css`, `ui.js`, `bg.js`): fondo NOUS animado, carga 0–100 %, panel que se abre como el menú, logo que pasa de carnero a NOUS centrado, menú al pasar el cursor, cursor propio, botones con texto que rueda. Cada opción de respuesta es una celda de la grilla.
+- Nivel A agenda en el calendario de GoHighLevel de la landing (`agendaUrl: '/#agenda-section'` en config). Calendly ya no se usa.
 - Tests: `node --test test/lib/scoring.test.js`.
 - `/_redirects` bloquea la publicación de este archivo y de los tests.
 - Decisión: el perfil TCA no recibe el botón de llamada de venta; solo un contacto opcional por WhatsApp.

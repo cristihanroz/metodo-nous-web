@@ -3,11 +3,8 @@
   'use strict';
 
   var C = window.NousCalc;
-  var body = document.body;
-  var root = document.documentElement;
   var STORE = 'nous-calc-v1';
-  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  var reduceMotion = window.NousUI.reduceMotion;
   var $ = function (s, el) { return (el || document).querySelector(s); };
   var $$ = function (s, el) { return Array.prototype.slice.call((el || document).querySelectorAll(s)); };
 
@@ -19,40 +16,6 @@
   }
   function save() {
     try { localStorage.setItem(STORE, JSON.stringify(state)); } catch (e) {}
-  }
-
-  // ======================= Carga y apertura =======================
-  var started = performance.now();
-  var MIN_LOADING = reduceMotion ? 0 : 1600;
-  var loaded = false;
-  var progress = 0;
-  var numEl = $('#loader-num');
-
-  function whenLoaded() {
-    var fonts = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
-    var page = document.readyState === 'complete' ? Promise.resolve() : new Promise(function (r) { window.addEventListener('load', r); });
-    return Promise.all([fonts, page]);
-  }
-  whenLoaded().then(function () { loaded = true; });
-  // Por si algo externo tarda demasiado
-  setTimeout(function () { loaded = true; }, 6000);
-
-  (function tick() {
-    var t = Math.min(1, (performance.now() - started) / Math.max(1, MIN_LOADING));
-    var cap = loaded ? 100 : 90;
-    var target = Math.min(cap, Math.round(t * 100));
-    progress += Math.max(1, Math.ceil((target - progress) * 0.18)) * (progress < target ? 1 : 0);
-    numEl.textContent = String(Math.min(progress, 100));
-    if (progress >= 100 && loaded) { ready(); return; }
-    requestAnimationFrame(tick);
-  })();
-
-  function ready() {
-    body.classList.remove('is-loading');
-    body.classList.add('is-ready');
-    var v = currentView();
-    if (v) v.classList.add('is-in');
-    document.dispatchEvent(new Event('nous:ready'));
   }
 
   // Índice de cada celda para la entrada escalonada
@@ -70,51 +33,25 @@
     $$('.menu-item[data-view]').forEach(function (b) { b.classList.toggle('is-current', b.getAttribute('data-view') === name); });
     $$('.side-link').forEach(function (b) { b.classList.toggle('is-current', b.getAttribute('data-view-go') === name); });
     if (!next || next === cur) return;
-    var swap = function () {
+    window.NousUI.transition(function () {
       cur.hidden = true;
       cur.classList.remove('is-in');
       next.hidden = false;
-      // reinicia la animación de las celdas
-      void next.offsetWidth;
+      void next.offsetWidth; // reinicia la animación de las celdas
       next.classList.add('is-in');
-      panel.classList.remove('is-closing');
-      panel.classList.add('is-reopening');
-      setTimeout(function () { panel.classList.remove('is-reopening'); }, 900);
-      window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
-    };
-    if (reduceMotion) { swap(); return; }
-    panel.classList.add('is-closing');
-    setTimeout(swap, 480);
+    });
   }
 
   $$('[data-view-go]').forEach(function (b) {
     b.addEventListener('click', function () { showView(b.getAttribute('data-view-go')); });
   });
 
-  // ======================= Menú =======================
-  var menu = $('#menu');
-  var trigger = $('.menu-trigger', menu);
-  var closeTimer = null;
-
-  function setMenu(open) {
-    clearTimeout(closeTimer);
-    menu.classList.toggle('is-open', open);
-    trigger.setAttribute('aria-expanded', open ? 'true' : 'false');
-  }
-  if (finePointer) {
-    menu.addEventListener('mouseenter', function () { setMenu(true); });
-    menu.addEventListener('mouseleave', function () { closeTimer = setTimeout(function () { setMenu(false); }, 220); });
-  }
-  trigger.addEventListener('click', function () { setMenu(!menu.classList.contains('is-open')); });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { setMenu(false); trigger.focus(); } });
-  document.addEventListener('click', function (e) { if (!menu.contains(e.target)) setMenu(false); });
-
+  // ======================= Menú (abrir/cerrar en ui.js; aquí las acciones) =======================
   $$('.menu-item').forEach(function (item) {
     item.addEventListener('click', function () {
       var view = item.getAttribute('data-view');
       var action = item.getAttribute('data-action');
       if (item.tagName === 'A') return;
-      setMenu(false);
       if (view) showView(view);
       if (action) runAction(action);
     });
@@ -303,51 +240,9 @@
   fill();
   render();
 
-  // ======================= Cursor personalizado =======================
-  if (finePointer && !reduceMotion) {
-    root.classList.add('has-cursor');
-    var cursor = $('.cursor');
-    var label = $('.cursor-label');
-    var mx = -100, my = -100, rx = -100, ry = -100;
-
-    window.addEventListener('pointermove', function (e) {
-      mx = e.clientX; my = e.clientY;
-      cursor.style.setProperty('--dx', mx + 'px');
-      cursor.style.setProperty('--dy', my + 'px');
-      cursor.classList.remove('is-hidden');
-    }, { passive: true });
-    document.addEventListener('pointerleave', function () { cursor.classList.add('is-hidden'); });
-    window.addEventListener('pointerdown', function () { cursor.classList.add('is-down'); });
-    window.addEventListener('pointerup', function () { cursor.classList.remove('is-down'); });
-
-    document.addEventListener('pointerover', function (e) {
-      var t = e.target;
-      var textField = t.closest && t.closest('input');
-      var labelled = t.closest && t.closest('[data-cursor]');
-      var interactive = t.closest && t.closest('a, button, .seg, .step, label');
-      cursor.classList.toggle('is-text', !!textField);
-      cursor.classList.toggle('is-label', !!labelled && !textField);
-      cursor.classList.toggle('is-hover', !!interactive && !labelled && !textField);
-      label.textContent = labelled ? labelled.getAttribute('data-cursor') : '';
-    });
-
-    (function follow() {
-      rx += (mx - rx) * 0.18;
-      ry += (my - ry) * 0.18;
-      cursor.style.setProperty('--cx', rx + 'px');
-      cursor.style.setProperty('--cy', ry + 'px');
-      requestAnimationFrame(follow);
-    })();
-  }
-
-  // Relleno de los botones desde el punto por donde entra el cursor
-  $$('.btn').forEach(function (b) {
-    function pos(e) {
-      var r = b.getBoundingClientRect();
-      b.style.setProperty('--fx', (e.clientX - r.left) + 'px');
-      b.style.setProperty('--fy', (e.clientY - r.top) + 'px');
-    }
-    b.addEventListener('pointerenter', pos);
-    b.addEventListener('pointerleave', pos);
+  // Al terminar la carga entran las celdas de la vista actual
+  window.NousUI.onReady(function () {
+    var v = currentView();
+    if (v) v.classList.add('is-in');
   });
 })();

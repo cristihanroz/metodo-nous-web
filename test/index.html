@@ -14,27 +14,65 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/styles.css?v=20261023">
-    <link rel="stylesheet" href="/test/test.css?v=20261023">
+    <link rel="stylesheet" href="/assets/nous/ui.css?v=20261219">
+    <link rel="stylesheet" href="/test/test.css?v=20261219">
     <script>document.documentElement.classList.remove('no-js');</script>
 </head>
-<body class="quiz-page">
+<body class="is-loading">
 
-    <nav class="nav is-scrolled" aria-label="Principal">
-        <div class="container nav-inner">
-            <a href="/" class="brand" aria-label="Método Nous - inicio"><img src="/assets/logo-nous.png" alt="NOUS" width="600" height="107"></a>
-            <span class="quiz-nav-tag">Test gratuito</span>
+    <!-- Fondo: marea granulada con NOUS (lo primero que aparece) -->
+    <div class="bg-fallback" aria-hidden="true"><span>NOUS</span></div>
+    <canvas id="bg" aria-hidden="true"></canvas>
+
+    <div class="cursor" aria-hidden="true"><span class="cursor-ring"><span class="cursor-label"></span></span><span class="cursor-dot"></span></div>
+
+    <div class="loader" role="status" aria-live="polite">
+        <span class="loader-count"><span id="loader-num">0</span>%</span>
+        <span class="loader-label">Cargando tu test</span>
+    </div>
+
+    <header class="topbar">
+        <button class="side-link btn-roll" type="button" data-go="info">
+            <span class="side-icon" aria-hidden="true">?</span>
+            <span class="roll"><span>Cómo usar</span><span aria-hidden="true">Cómo usar</span></span>
+        </button>
+
+        <a class="logo" href="/" aria-label="NOUS - ir a la página principal">
+            <span class="logo-icon"></span>
+            <span class="logo-letters" aria-hidden="true">
+                <span class="logo-l l-n"></span><span class="logo-l l-o"></span><span class="logo-l l-u"></span><span class="logo-l l-s"></span>
+            </span>
+        </a>
+
+        <div class="menu" id="menu">
+            <button class="menu-trigger btn-roll" type="button" aria-expanded="false" aria-controls="menu-panel">
+                <span class="roll"><span>Menú</span><span aria-hidden="true">Menú</span></span>
+                <span class="menu-icon" aria-hidden="true"><i></i><i></i></span>
+            </button>
+            <nav class="menu-panel" id="menu-panel" aria-label="Menú del test">
+                <ul>
+                    <li><button type="button" class="menu-item" data-go="quiz"><em>01</em><span class="roll"><span>El test</span><span aria-hidden="true">El test</span></span></button></li>
+                    <li><button type="button" class="menu-item" data-go="info"><em>02</em><span class="roll"><span>Cómo funciona</span><span aria-hidden="true">Cómo funciona</span></span></button></li>
+                    <li><button type="button" class="menu-item" data-action="restart"><em>03</em><span class="roll"><span>Empezar de nuevo</span><span aria-hidden="true">Empezar de nuevo</span></span></button></li>
+                    <li><a class="menu-item" href="/test/privacidad.html"><em>04</em><span class="roll"><span>Privacidad</span><span aria-hidden="true">Privacidad</span></span></a></li>
+                    <li><a class="menu-item" href="/#agenda-section"><em>05</em><span class="roll"><span>Agenda tu auditoría</span><span aria-hidden="true">Agenda tu auditoría</span></span></a></li>
+                </ul>
+            </nav>
         </div>
-    </nav>
+    </header>
 
-    <main class="quiz" id="app" aria-live="polite">
-        <noscript>
-            <p class="quiz-noscript">Para hacer el test necesitas activar JavaScript en tu navegador.</p>
-        </noscript>
+    <main class="stage">
+        <section class="panel" id="panel" aria-live="polite">
+            <div class="view grid" id="app"></div>
+        </section>
     </main>
 
-    <script src="/test/config.js?v=20261023"></script>
-    <script src="/test/lib/scoring.js?v=20261023"></script>
-    <script src="/test/app.js?v=20261023"></script>
+    <noscript><p class="noscript">Para hacer el test necesitas activar JavaScript en tu navegador.</p></noscript>
+
+    <script src="/assets/nous/bg.js?v=20261219"></script>
+    <script src="/test/config.js?v=20261219"></script>
+    <script src="/test/lib/scoring.js?v=20261219"></script>
+    <script src="/assets/nous/ui.js?v=20261219" defer></script>
+    <script src="/test/app.js?v=20261219" defer></script>
 </body>
 </html>
