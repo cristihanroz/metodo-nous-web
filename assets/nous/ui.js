@@ -1,6 +1,6 @@
 /*
  * Sistema de interacción compartido de los recursos NOUS.
- * Carga (0–100 %) → apertura del panel, menú que se abre al pasar el cursor,
+ * Carga (sin contador visible: el fondo animado cubre la espera) → apertura del panel, menú que se abre al pasar el cursor,
  * cursor personalizado y relleno de botones desde el cursor.
  * Expone window.NousUI = { onReady, transition, setMenu, reduceMotion }.
  */
@@ -22,7 +22,6 @@
   var MIN_LOADING = reduceMotion ? 0 : 1600;
   var loaded = false;
   var progress = 0;
-  var numEl = $('#loader-num');
 
   var fonts = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
   var page = document.readyState === 'complete' ? Promise.resolve() : new Promise(function (r) { window.addEventListener('load', r); });
@@ -33,7 +32,6 @@
     var t = Math.min(1, (performance.now() - started) / Math.max(1, MIN_LOADING));
     var target = Math.min(loaded ? 100 : 90, Math.round(t * 100));
     if (progress < target) progress += Math.max(1, Math.ceil((target - progress) * 0.18));
-    if (numEl) numEl.textContent = String(Math.min(progress, 100));
     if (progress >= 100 && loaded) { ready(); return; }
     requestAnimationFrame(tick);
   })();
