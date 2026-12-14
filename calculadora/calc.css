@@ -493,8 +493,31 @@ p { margin: 0; }
   .span-4.out { grid-column: span 12; }
   .cell-next .btn { width: 100%; }
   .menu-item { font-size: 20px; }
-  .side-link { padding-right: 14px; font-size: 11px; letter-spacing: 0.1em; }
   .concepts-teaser .btn { width: 100%; }
+}
+
+/* Teléfono: "Cómo usar" y "Menú" quedan solo como íconos (?) y (=) para dejar espacio al logo */
+@media (max-width: 640px) {
+  .side-link, .menu-trigger {
+    justify-content: center;
+    gap: 0;
+    width: 46px;
+    min-height: 46px;
+    height: 46px;
+    padding: 0;
+  }
+  /* El texto se oculta a la vista pero los lectores de pantalla lo siguen leyendo */
+  .side-link .roll, .menu-trigger .roll {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .side-icon { width: 28px; height: 28px; border: 0; font-size: 18px; }
+  .menu-icon { width: 18px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
