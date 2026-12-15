@@ -104,8 +104,15 @@ p { margin: 0; text-wrap: pretty; }
 .gold { color: var(--gold-2); }
 
 /* ---------- Buttons ---------- */
+/* Ángulo animable para el borde de luz que gira alrededor del botón */
+@property --glow-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
 .btn-cta {
-  --shine: -120%;
+  --gold-fill: linear-gradient(135deg, var(--gold-2) 0%, var(--gold) 55%, #a8843f 100%);
   position: relative;
   display: inline-flex;
   align-items: center;
@@ -113,8 +120,9 @@ p { margin: 0; text-wrap: pretty; }
   gap: 12px;
   min-height: 58px;
   padding: 16px 34px;
+  border: 0;
   border-radius: 999px;
-  background: linear-gradient(135deg, var(--gold-2) 0%, var(--gold) 55%, #a8843f 100%);
+  background: var(--gold-fill);
   color: #0b0b0c;
   font-family: var(--font-body);
   font-size: 15px;
@@ -124,38 +132,103 @@ p { margin: 0; text-wrap: pretty; }
   text-decoration: none;
   text-align: center;
   overflow: hidden;
+  isolation: isolate;
+  translate: var(--mx, 0px) var(--my, 0px);
   box-shadow: 0 10px 40px -10px rgba(201, 164, 92, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.4);
-  transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease);
+  transition: translate 0.35s var(--ease), scale 0.2s var(--ease), box-shadow 0.35s var(--ease);
+  -webkit-tap-highlight-color: transparent;
 }
+/* Brillo que cruza el botón solo, cada pocos segundos (se ve también en el celular) */
 .btn-cta::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.45) 50%, transparent 70%);
-  transform: translateX(var(--shine));
-  transition: transform 0.9s var(--ease);
+  z-index: -1;
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.5) 50%, transparent 70%);
+  transform: translateX(-120%);
+  animation: btn-shine 4.5s var(--ease) infinite;
+  pointer-events: none;
 }
-.btn-cta:hover { transform: translateY(-2px); box-shadow: 0 16px 50px -12px rgba(201, 164, 92, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.4); }
-.btn-cta:hover::after { --shine: 120%; }
+@keyframes btn-shine {
+  0%, 62% { transform: translateX(-120%); }
+  86%, 100% { transform: translateX(120%); }
+}
+.btn-cta:active { scale: 0.97; }
 .btn-cta svg { width: 18px; height: 18px; flex: none; transition: transform 0.35s var(--ease); }
-.btn-cta:hover svg { transform: translateX(4px); }
+.btn-cta:focus-visible,
+.btn-ghost:focus-visible { outline: 2px solid var(--gold-2); outline-offset: 4px; }
+
+/* Botones principales: un hilo de luz dorada recorre el borde sin parar */
+.btn-glow {
+  border: 2px solid transparent;
+  background:
+    var(--gold-fill) padding-box,
+    conic-gradient(from var(--glow-angle), #a8843f 0%, #a8843f 62%, #fff6dc 74%, #a8843f 86%, #a8843f 100%) border-box;
+  animation: btn-glow-spin 3.2s linear infinite;
+}
+@keyframes btn-glow-spin { to { --glow-angle: 360deg; } }
+/* El efecto de entrada (.reveal) no debe borrar las transiciones del botón */
+.btn-cta.reveal {
+  transition: opacity 0.9s var(--ease), transform 0.9s var(--ease), translate 0.35s var(--ease), scale 0.2s var(--ease), box-shadow 0.35s var(--ease);
+}
+
+/* Texto que rueda al pasar el mouse: sube y entra de nuevo desde abajo */
+.roll {
+  position: relative;
+  display: inline-grid;
+  overflow: hidden;
+  line-height: 1.25;
+}
+.roll > span {
+  grid-area: 1 / 1;
+  transition: transform 0.5s var(--ease);
+}
+.roll > span:last-child { transform: translateY(110%); }
 
 .btn-ghost {
+  position: relative;
   display: inline-flex;
   align-items: center;
   min-height: 42px;
   padding: 10px 20px;
   border: 1px solid var(--gold-line);
   border-radius: 999px;
+  overflow: hidden;
+  isolation: isolate;
   color: var(--gold-2);
   font-size: 13px;
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   text-decoration: none;
-  transition: background 0.3s var(--ease), color 0.3s var(--ease);
+  transition: color 0.4s var(--ease), border-color 0.4s var(--ease);
 }
-.btn-ghost:hover { background: var(--gold); color: #0b0b0c; }
+/* Relleno dorado que barre de izquierda a derecha */
+.btn-ghost::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--gold);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.45s var(--ease);
+}
+
+/* Efectos al pasar el mouse: solo en computadora (en el celular el "hover" se queda pegado) */
+@media (hover: hover) and (pointer: fine) {
+  .btn-cta:hover {
+    --my: -2px;
+    box-shadow: 0 18px 55px -12px rgba(201, 164, 92, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  }
+  .btn-cta:hover svg { transform: translateX(5px); }
+  .btn-cta:hover .roll > span:first-child,
+  .btn-ghost:hover .roll > span:first-child { transform: translateY(-110%); }
+  .btn-cta:hover .roll > span:last-child,
+  .btn-ghost:hover .roll > span:last-child { transform: translateY(0); }
+  .btn-ghost:hover { color: #0b0b0c; border-color: var(--gold); }
+  .btn-ghost:hover::before { transform: scaleX(1); }
+}
 
 /* ---------- Nav ---------- */
 .nav {

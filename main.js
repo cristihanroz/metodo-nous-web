@@ -116,6 +116,28 @@
     });
   });
 
+  // Botones "magnéticos" en computadora: se acercan un poco al cursor.
+  // En el celular y con "reducir movimiento" no se activa.
+  if (window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches &&
+      !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelectorAll('.btn-cta').forEach(function (btn) {
+      var PULL = 0.18, MAX = 8;
+      btn.addEventListener('pointermove', function (e) {
+        var r = btn.getBoundingClientRect();
+        var x = (e.clientX - (r.left + r.width / 2)) * PULL;
+        var y = (e.clientY - (r.top + r.height / 2)) * PULL;
+        x = Math.max(-MAX, Math.min(MAX, x));
+        y = Math.max(-MAX, Math.min(MAX, y)) - 2;
+        btn.style.setProperty('--mx', x.toFixed(1) + 'px');
+        btn.style.setProperty('--my', y.toFixed(1) + 'px');
+      });
+      btn.addEventListener('pointerleave', function () {
+        btn.style.removeProperty('--mx');
+        btn.style.removeProperty('--my');
+      });
+    });
+  }
+
   // CTA fijo en móvil: visible tras el hero y oculto al llegar a la agenda
   var sticky = document.querySelector('.sticky-cta');
   var hero = document.querySelector('.hero');
