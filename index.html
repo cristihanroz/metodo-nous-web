@@ -18,6 +18,25 @@
     <link rel="preload" as="image" href="assets/cristihan-gym.webp">
     <link rel="stylesheet" href="styles.css?v=20261212">
     <script>document.documentElement.classList.remove('no-js');</script>
+    <script>
+        // Atribución: guarda los UTM de la PRIMERA visita (90 días) para pasárselos al calendario de GoHighLevel,
+        // aunque la persona navegue o vuelva días después desde el mismo dispositivo.
+        (function () {
+            var KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
+            var STORE = 'nous-utm', MAX_AGE = 90 * 24 * 3600 * 1000;
+            try {
+                var q = new URLSearchParams(location.search), now = Date.now(), found = {};
+                KEYS.forEach(function (k) { var v = q.get(k); if (v) found[k] = v.slice(0, 120); });
+                var saved = JSON.parse(localStorage.getItem(STORE) || 'null');
+                if (saved && now - saved.t > MAX_AGE) saved = null;
+                if (!saved && Object.keys(found).length) {
+                    saved = { t: now, utm: found };
+                    localStorage.setItem(STORE, JSON.stringify(saved));
+                }
+                window.NOUS_UTM = (saved && saved.utm) || found;
+            } catch (e) { window.NOUS_UTM = {}; }
+        })();
+    </script>
 
 </head>
 <body>
@@ -314,6 +333,17 @@
                 <div class="booking-card reveal">
                     <!-- Calendario de GoHighLevel incrustado -->
                     <iframe src="https://api.leadconnectorhq.com/widget/booking/G9PiEOdgOx8BSUAJVZ4c" allow="payment" style="width: 100%;border:none;overflow: hidden;" scrolling="no" id="RsbnOW7Z75ZLtbJNujTT_1797010828921" class="ghl-booking" title="Agenda tu llamada de auditoría"></iframe>
+                    <script>
+                        // Pasa los UTM de la primera visita al calendario (atribución y campo oculto en GoHighLevel)
+                        (function () {
+                            var utm = window.NOUS_UTM || {}, keys = Object.keys(utm);
+                            if (!keys.length) return;
+                            var frame = document.getElementById('RsbnOW7Z75ZLtbJNujTT_1797010828921');
+                            var url = new URL(frame.getAttribute('src'));
+                            keys.forEach(function (k) { url.searchParams.set(k, utm[k]); });
+                            frame.setAttribute('src', url.toString());
+                        })();
+                    </script>
                 </div>
             </div>
             <script src="https://link.msgsndr.com/js/form_embed.js" type="text/javascript"></script>
